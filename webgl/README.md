@@ -11,7 +11,7 @@ python -m http.server 8000
 # http://localhost:8000/webgl/
 ```
 
-Drag & drop an image (or use **Open image**), tune parameters, and everything re-runs in real time. Use **Save PNG** for a raster image or **Save SVG** for plotter-ready vector paths generated from the current binary line drawing. SVG export runs in the browser; it does not require the Python exporter or a server-side conversion step. Query params are supported for quick demos: `index.html?img=../data/Einstein.jpg&view=2`.
+Drag & drop an image (or use **Open image**), tune parameters, and everything re-runs in real time. Use **Save PNG** for a raster image or **Save SVG** for a vector version of the black regions in the current binary result. The SVG uses filled shapes, so it preserves the visible stroke width instead of reducing strokes to centerlines. It is not a centerline plotter file: a plotter workflow that follows outlines may trace both edges of each stroke, while a workflow that supports fill/hatching can render the black areas. SVG export runs in the browser and does not require a server-side conversion step. Query params are supported for quick demos: `index.html?img=../data/Einstein.jpg&view=2`.
 
 ## Pipeline (one fragment-shader pass each)
 
