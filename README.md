@@ -74,6 +74,31 @@ I provide another command line application that can directly use without graphic
 #   --tau arg (=0.8)         Thresholding
 ```
 
+### SVG Export for Pen Plotters
+
+The C++ program still generates the original raster CLD image. A separate Python
+post-processing utility converts that image into SVG paths for pen plotting:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r scripts/requirements-svg.txt
+
+./build/cld --src ./data/fingerprint.jpg --output output.png
+python scripts/raster_to_svg.py output.png output.svg
+```
+
+The exporter thresholds the raster, removes tiny connected components,
+skeletonizes strokes, traces connected paths, simplifies them, and greedily
+orders paths to reduce pen-up travel. It does not change the CLD generator.
+Defaults assume dark lines on a light background. Tune `--threshold`,
+`--min-area`, `--min-length`, and `--simplify` for each image. This is an
+initial vectorization pass: junctions can still create short branches, and
+path ordering is a simple nearest-endpoint heuristic rather than a globally
+optimal plotter route.
+
+See `python scripts/raster_to_svg.py --help` for all options.
+
 ### Pre-Build GUI Version
 
 You can download pre-build version at [here](https://github.com/SSARCandy/Coherent-Line-Drawing/releases).  
