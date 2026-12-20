@@ -11,7 +11,7 @@ python -m http.server 8000
 # http://localhost:8000/webgl/
 ```
 
-Drag & drop an image (or use **Open image**), tune parameters, and everything re-runs in real time. Query params are supported for quick demos: `index.html?img=../data/Einstein.jpg&view=2`.
+Drag & drop an image (or use **Open image**), tune parameters, and everything re-runs in real time. Use **Save PNG** for a raster image or **Save SVG** for plotter-ready vector paths generated from the current binary line drawing. SVG export runs in the browser; it does not require the Python exporter or a server-side conversion step. Query params are supported for quick demos: `index.html?img=../data/Einstein.jpg&view=2`.
 
 ## Pipeline (one fragment-shader pass each)
 
